@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Diff</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#17171b;color:#f5f5f5}
+main{max-width:70rem;margin:3rem auto;padding:0 1rem}
+h1{margin-bottom:.25rem}
+p{color:#c4c4cb;margin-top:0}
+figure{margin:1rem 0;position:relative;line-height:0;background:#292930;--split:50%}
+img{display:block;width:100%;height:auto}
+.layer{position:absolute;inset:0}
+.before{background:#292930;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.line{position:absolute;inset:0 auto 0 var(--split);border-left:2px solid white;pointer-events:none}
+.mask,#changes:checked~figure .before,#changes:checked~figure .line{display:none}
+#changes:checked~figure .mask{display:block}
+#changes:checked~.slider{visibility:hidden}
+.slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75rem}
+.slider input{width:100%;margin:0}
+</style>
+<main>
+<h1>Pixel Diff</h1>
+<p>{{SIZE}} · {{COUNT}}</p>
+<input id="changes" type="checkbox">
+<label for="changes">Highlight changed pixels</label>
+<figure id="comparison">
+<img alt="After" src="data:image/png;base64,{{AFTER}}">
+<img class="layer before" alt="Before" src="data:image/png;base64,{{BEFORE}}">
+<img class="layer mask" alt="" src="data:image/png;base64,{{MASK}}">
+<span class="line" aria-hidden="true"></span>
+</figure>
+<label class="slider"><span>After</span><input aria-label="Before and after split" type="range" min="0" max="100" value="50" oninput="document.getElementById('comparison').style.setProperty('--split',this.value+'%')"><span>Before</span></label>
+</main>
+</html>
